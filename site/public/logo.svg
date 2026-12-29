@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 40" role="img" aria-label="NaqlSouq">
+  <rect width="40" height="40" rx="8" fill="#f0b23a"/>
+  <path d="M8 26h18l4-8H14z" fill="#33211a"/>
+  <circle cx="14" cy="28" r="2.4" fill="#fff"/>
+  <circle cx="26" cy="28" r="2.4" fill="#fff"/>
+  <text x="50" y="27" font-family="Tahoma, sans-serif" font-size="20" font-weight="700" fill="#ffffff">NaqlSouq</text>
+</svg>
