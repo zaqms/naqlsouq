@@ -1,4 +1,4 @@
-import { PHONE_DISPLAY, TEL_HREF, WHATSAPP_HREF } from "@/lib/contact";
+import { WHATSAPP_HREF } from "@/lib/contact";
 import { withLang, type Lang } from "@/lib/lang";
 
 export function SiteHeader({ lang, path = "/" }: { lang: Lang; path?: string }) {
@@ -15,9 +15,6 @@ export function SiteHeader({ lang, path = "/" }: { lang: Lang; path?: string }) 
         <a href={withLang("/ahya-riyadh", lang)}>{lang === "ar" ? "أحياء الرياض" : "Riyadh districts"}</a>
         <a href={withLang("/join", lang)}>{lang === "ar" ? "للشركات" : "For movers"}</a>
       </nav>
-      <a className="header-phone" href={TEL_HREF} dir="ltr">
-        {PHONE_DISPLAY}
-      </a>
       <a className="header-wa" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
         {lang === "ar" ? "واتساب" : "WhatsApp"}
       </a>

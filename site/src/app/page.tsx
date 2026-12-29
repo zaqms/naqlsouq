@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 const faqs = {
   ar: [
-    ["هل الخدمة مجانية؟", "نعم لصاحب المنزل. شركات النقل تدفع مقابل الطلبات المطابقة. خلال الإطلاق تكون الطلبات المطابقة الأولى مجانية، ثم سعر كل طلب مطابق 100 ريال."],
+    ["هل الخدمة مجانية؟", "نعم لصاحب المنزل. الطلب مجاني ودون التزام."],
     ["هل تنقلون العفش بأنفسكم؟", "لا. نحن منصة وسيطة. الشركة التي تختارها تتعاقد معك وتنفذ النقل."],
     ["كم عرض سعر يصلني؟", "حتى 3 عروض كحد أقصى، وقد يكون العدد أقل إذا لم تتوفر شركات مناسبة لموعدك."],
     ["متى تتصلون بي؟", "نتواصل خلال يوم عمل واحد لتأكيد التفاصيل، خلال ساعات العمل بتوقيت الرياض."],
@@ -29,7 +29,7 @@ const faqs = {
     ["كيف تُستخدم بياناتي؟", "نستخدمها لمراجعة الطلب ومشاركته مع 3 شركات كحد أقصى بعد التأكيد. يمكنك طلب تصحيح بياناتك أو حذفها."],
   ],
   en: [
-    ["Is the service free?", "Yes for the household. Movers pay for matched leads. During launch the first matched leads are free, then each matched lead costs SAR 100."],
+    ["Is the service free?", "Yes for the household. The request is free and without obligation."],
     ["Do you move the furniture yourselves?", "No. We are a marketplace. The mover you choose contracts with you and carries out the move."],
     ["How many quotes will I get?", "Up to 3. The number may be lower if suitable movers are not available for your date."],
     ["When do you call?", "We contact you within one business day to confirm the details, during Riyadh business hours."],
@@ -153,30 +153,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           {routes.map((r) => (
             <a key={r.slug} href={withLang(`/naql-afsh/${r.slug}`, lang)}>{ar ? r.ar : r.en}</a>
           ))}
-        </div>
-      </section>
-
-      <section className="band join" id="join">
-        <div className="split">
-          <div>
-            <h2>{ar ? "هل لديك شركة نقل عفش؟" : "Do you run a furniture moving company?"}</h2>
-            <p className="lead">
-              {ar
-                ? "انضم إلى نقل سوق لتصلك طلبات نقل تناسب نطاق عملك. الطلبات المطابقة الأولى مجانية خلال الإطلاق، ثم سعر كل طلب مطابق 100 ريال."
-                : "Join NaqlSouq to receive moving requests that match your coverage. The first matched leads are free during launch, then each matched lead costs SAR 100."}
-            </p>
-            <ul>
-              <li>{ar ? "نتأكد من كل طلب مع العميل قبل إرساله" : "We check each request with the customer before sending it"}</li>
-              <li>{ar ? "3 شركات كحد أقصى لكل طلب" : "No more than 3 movers per request"}</li>
-              <li><a href={withLang("/join", lang)}>{ar ? "صفحة الانضمام وشروط التحقق" : "Join page and vetting criteria"}</a></li>
-            </ul>
-          </div>
-          <p className="card" style={{ color: "var(--ink)" }}>
-            {ar
-              ? "نموذج تسجيل الشركات في صفحة مستقلة، مع شرح الدفع مقابل الطلب وشروط السجل التجاري وصور العمل والمراجع."
-              : "The company form is on its own page, with the pay-per-lead explanation and the registration, photo and reference checks."}
-            <a className="btn" href={withLang("/join", lang)} style={{ marginTop: 16 }}>{ar ? "انضم كشركة نقل" : "Join as a mover"}</a>
-          </p>
         </div>
       </section>
 

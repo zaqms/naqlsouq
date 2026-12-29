@@ -38,8 +38,8 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
           <h2>{ar ? "التصحيح والحذف" : "Correction and deletion"}</h2>
           <p>
             {ar
-              ? "يمكنك طلب تصحيح بياناتك أو حذفها عبر واتساب +966 57 006 4331. تُحفظ الطلبات لدى مشغّل المنصة لمراجعتها."
-              : "You can ask for your data to be corrected or deleted on WhatsApp at +966 57 006 4331. Requests are kept by the marketplace operator for review."}
+              ? "يمكنك طلب تصحيح بياناتك أو حذفها عبر زر واتساب في الموقع. تُحفظ الطلبات لدى مشغّل المنصة لمراجعتها."
+              : "You can ask for your data to be corrected or deleted with the WhatsApp button on the site. Requests are kept by the marketplace operator for review."}
           </p>
         </section>
       </section>

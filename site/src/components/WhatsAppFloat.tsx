@@ -1,4 +1,4 @@
-import { PHONE_DISPLAY, WHATSAPP_HREF } from "@/lib/contact";
+import { WHATSAPP_HREF } from "@/lib/contact";
 import type { Lang } from "@/lib/lang";
 
 export function WhatsAppFloat({ lang }: { lang: Lang }) {
@@ -9,9 +9,9 @@ export function WhatsAppFloat({ lang }: { lang: Lang }) {
       href={WHATSAPP_HREF}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={ar ? `واتساب ${PHONE_DISPLAY}` : `WhatsApp ${PHONE_DISPLAY}`}
+      aria-label={ar ? "واتساب" : "WhatsApp"}
     >
-      <span aria-hidden="true">واتساب</span>
+      <span aria-hidden="true">{ar ? "واتساب" : "WhatsApp"}</span>
     </a>
   );
 }

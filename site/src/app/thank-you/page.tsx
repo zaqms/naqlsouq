@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PHONE_DISPLAY, WHATSAPP_HREF } from "@/lib/contact";
+import { WHATSAPP_HREF } from "@/lib/contact";
 
 type Thanks = {
   kind: "quote" | "mover";
@@ -55,11 +55,6 @@ export default function ThankYouPage() {
       ) : (
         <p className="lead">{ar ? "إذا أرسلت طلباً للتو، فقد حُفظ. يمكنك العودة إلى الصفحة الرئيسية." : "If you just sent a request, it was saved. You can return to the homepage."}</p>
       )}
-      <p className="lead" style={{ marginTop: 18 }}>
-        {ar ? "للاستفسار راسلنا على واتساب " : "Questions? Message us on WhatsApp at "}
-        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" dir="ltr">{PHONE_DISPLAY}</a>
-        {ar ? "." : "."}
-      </p>
       <p style={{ marginTop: 24 }}>
         <a className="btn" href={ar ? "/" : "/?lang=en"}>{ar ? "العودة للرئيسية" : "Back to home"}</a>
         {" "}

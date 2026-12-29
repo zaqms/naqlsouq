@@ -1,4 +1,4 @@
-import { PHONE_DISPLAY, TEL_HREF, WHATSAPP_HREF } from "@/lib/contact";
+import { WHATSAPP_HREF } from "@/lib/contact";
 import { districts, routes } from "@/lib/places";
 import { withLang, type Lang } from "@/lib/lang";
 
@@ -16,8 +16,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
             {lang === "ar" ? "واتساب" : "WhatsApp"}
           </a>
-          {" · "}
-          <a href={TEL_HREF} dir="ltr">{PHONE_DISPLAY}</a>
         </p>
       </div>
       <div className="footer-nav">

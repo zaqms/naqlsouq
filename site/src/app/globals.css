@@ -29,7 +29,7 @@ header nav{display:flex;gap:22px}
 header nav a{text-decoration:none;padding-block:10px}
 #lang,.lang{min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:6px;background:none;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .header-cta{min-height:44px;padding:6px 18px;white-space:nowrap;flex:none;font-size:15px}
-.header-phone,.header-wa{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-weight:600}
+.header-wa{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-weight:600}
 .header-wa{padding:0 12px;border:1px solid #ffffff80;border-radius:6px}
 .footer-contact{margin-top:12px}
 .footer-contact a{color:#fff;text-decoration:none;font-weight:600}
@@ -80,10 +80,6 @@ h1{font-size:clamp(30px,4vw,48px);font-weight:700}
 .faq summary{cursor:pointer;font-weight:600}
 .faq details p{color:var(--soft);margin-top:8px}
 
-.join{background:var(--wal);color:#fff}
-.join .lead{color:#ecdccd}
-.join ul{margin:22px 0 0;padding:0;list-style:none}
-.join li{border-top:1px solid #ffffff40;padding:13px 0}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
 
 .places{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -114,6 +110,5 @@ h1{font-size:clamp(30px,4vw,48px);font-weight:700}
   .hero,.split,.site-footer,.how ol,.vet ol{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:minmax(0,1fr)}
   .logo small{display:none}
-  .header-phone{font-size:14px}
   header.site{flex-wrap:wrap}
 }
