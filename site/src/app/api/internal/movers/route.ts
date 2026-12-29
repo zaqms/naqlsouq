@@ -1,5 +1,5 @@
-import { sql } from "@/lib/db";
 import { internalAuthorized, readJson } from "@/lib/guard";
+import { listMovers, updateMover } from "@/lib/leads";
 import { moverStatuses } from "@/lib/quotes";
 import { cleanText } from "@/lib/validate";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   if (!internalAuthorized(request)) return Response.json({ error: "unauthorized" }, { status: 401 });
-  const rows = await sql("select * from mover_applications order by created_at desc limit 200");
+  const rows = await listMovers();
   return Response.json({ rows }, { headers: { "cache-control": "private, no-store" } });
 }
 
@@ -20,10 +20,7 @@ export async function PATCH(request: Request) {
   if (!id || !moverStatuses.includes(status as (typeof moverStatuses)[number])) {
     return Response.json({ error: "invalid" }, { status: 400 });
   }
-  const rows = await sql(
-    `update mover_applications set status = $2, admin_note = $3 where id = $1 returning *`,
-    [id, status, adminNote],
-  );
-  if (!rows[0]) return Response.json({ error: "missing" }, { status: 404 });
-  return Response.json({ row: rows[0] }, { headers: { "cache-control": "private, no-store" } });
+  const row = await updateMover(id, status, adminNote);
+  if (!row) return Response.json({ error: "missing" }, { status: 404 });
+  return Response.json({ row }, { headers: { "cache-control": "private, no-store" } });
 }

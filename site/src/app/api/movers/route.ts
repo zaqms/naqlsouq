@@ -1,5 +1,5 @@
-import { sql } from "@/lib/db";
 import { rateLimit, readJson } from "@/lib/guard";
+import { insertMover } from "@/lib/leads";
 import { notifyLead } from "@/lib/notify";
 import { cleanText, isHttpUrl, normalizeCr, normalizeSaudiMobile } from "@/lib/validate";
 
@@ -38,12 +38,21 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "rate" }, { status: 429 });
     }
     const id = crypto.randomUUID();
-    await sql(
-      `insert into mover_applications
-        (id, company_name, cr_number, contact_person, mobile, coverage, services, truck_count, photos_link, lang)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
-      [id, companyName, crNumber, contactPerson, mobile, coverage, services, truckCount, photosLink, lang],
-    );
+    await insertMover({
+      id,
+      created_at: new Date().toISOString(),
+      status: "new",
+      company_name: companyName,
+      cr_number: crNumber,
+      contact_person: contactPerson,
+      mobile,
+      coverage,
+      services,
+      truck_count: truckCount,
+      photos_link: photosLink,
+      lang,
+      admin_note: "",
+    });
     await notifyLead({
       kind: "mover",
       id,

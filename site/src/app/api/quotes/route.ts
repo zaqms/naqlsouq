@@ -1,5 +1,5 @@
-import { sql } from "@/lib/db";
 import { rateLimit, readJson } from "@/lib/guard";
+import { insertQuote } from "@/lib/leads";
 import { notifyLead } from "@/lib/notify";
 import { parseQuote } from "@/lib/quotes";
 
@@ -19,25 +19,24 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "rate" }, { status: 429 });
     }
     const id = crypto.randomUUID();
-    await sql(
-      `insert into quote_requests
-        (id, from_district, to_place, to_kind, move_date, home_type, rooms, extras, customer_name, mobile, lang, source_page)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
-      [
-        id,
-        parsed.fromDistrict,
-        parsed.toPlace,
-        parsed.toKind,
-        parsed.moveDate,
-        parsed.homeType,
-        parsed.rooms,
-        parsed.extras.join(","),
-        parsed.customerName,
-        parsed.mobile,
-        parsed.lang,
-        parsed.sourcePage,
-      ],
-    );
+    await insertQuote({
+      id,
+      created_at: new Date().toISOString(),
+      status: "new",
+      from_district: parsed.fromDistrict,
+      to_place: parsed.toPlace,
+      to_kind: parsed.toKind,
+      move_date: parsed.moveDate,
+      home_type: parsed.homeType,
+      rooms: parsed.rooms,
+      extras: parsed.extras.join(","),
+      customer_name: parsed.customerName,
+      mobile: parsed.mobile,
+      lang: parsed.lang,
+      source_page: parsed.sourcePage,
+      assigned_movers: "",
+      admin_note: "",
+    });
     await notifyLead({
       kind: "quote",
       id,
